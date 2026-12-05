@@ -1,0 +1,474 @@
+%--------------------------------------
+% PHILCOMP 2026 — Apertura a la descentralización
+% Basado en el template ICPHILCOMP25 (ver beamer.tex)
+% Duración: 60 min (versión larga, 4 pausas) o 30 min (versión corta, 2 pausas)
+%--------------------------------------
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\makeatletter
+\def\input@path{{theme/}}
+\makeatother
+\usetheme{ICPHILCOMP25}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{fix-cm}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes, arrows.meta, calc, fit, backgrounds}
+\usepackage{etoolbox}
+
+% --- Versión de la presentación ---
+% \cortatrue  -> 30 min (omite diapositivas marcadas con \ifcorta\else ... \fi)
+% \cortafalse -> 60 min (versión completa)
+\newif\ifcorta
+\cortatrue
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{../position-paper/references.bib}
+\addbibresource{extra.bib}
+
+% colores auxiliares (se leen bien sobre fondo oscuro)
+\definecolor{acento}{HTML}{1F5A99}
+\definecolor{ok}{HTML}{2E7D4F}
+\definecolor{no}{HTML}{B03A3A}
+\definecolor{gris}{HTML}{666666}
+
+% caja de cada paso en los diagramas de proceso
+\tikzset{
+  paso/.style={draw=black, rounded corners=3pt, align=center, inner sep=6pt,
+               minimum height=1.1cm, text width=2.05cm, font=\footnotesize},
+  flecha/.style={-{Stealth[length=2.5mm]}, thick, black},
+  resalta/.style={draw=acento, very thick}
+}
+
+% diapositiva de pausa para preguntas
+\newcommand{\pausa}[2]{%
+  \begin{frame}[plain]
+    \vspace{1.2cm}
+    \centering
+    {\Huge \textbf{¿Qué opinan?}}\\[0.5cm]
+    {\Large \textcolor{acento}{#1}}\\[0.8cm]
+    \begin{minipage}{0.7\textwidth}
+      \centering\large #2
+    \end{minipage}
+  \end{frame}
+}
+
+\title[Apertura a la descentralización]{Apertura a la descentralización:\\ más allá de los pesos abiertos}
+\author[L. I. R. Dimayuga]{Laura Itzel Rodríguez Dimayuga\inst{1}}
+\institute[UNAM]{\inst{1}Facultad de Ciencias\\UNAM}
+\date{PhilComp 2026}
+\titlegraphic{
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, xshift=-1cm, yshift=-4cm] at (current page.north east) {
+      \includegraphics[height=1.5cm]{speaker_resources/philcomp-horizontal-white.png}
+    };
+  \end{tikzpicture}
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+%==================================================
+\section{Contexto}
+%==================================================
+\begin{frame}[plain]
+  \vspace{1.5cm}
+  \centering
+  \Huge \textbf{¿Qué se le exige a algo\\ antes de ponerlo en el mundo?}
+\end{frame}
+
+% --- Medicamentos
+\begin{frame}{Un medicamento no sale al mercado porque se diga}
+  \centering
+  \vspace{0.3cm}
+  \begin{tikzpicture}[node distance=0.4cm]
+    \node[paso] (a) {Investigación preclínica};
+    \node[paso, right=of a] (b) {Ensayos clínicos\\ fases I--III};
+    \node[paso, right=of b, resalta] (c) {Revisión del regulador};
+    \node[paso, right=of c] (d) {Registro sanitario};
+    \node[paso, right=of d] (e) {Vigilancia posterior};
+    \draw[flecha] (a)--(b); \draw[flecha] (b)--(c);
+    \draw[flecha] (c)--(d); \draw[flecha] (d)--(e);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  \begin{itemize}
+    \item<2-> Existe un regulador (p.\,ej.\ COFEPRIS, FDA, EMA) \textbf{revisa el expediente}: composición, método, datos del ensayo.
+    \item<3-> Después de la venta se sigue vigilando: el daño puede aparecer \textit{en uso}.
+    \item<4-> \textbf{Condición de posibilidad:} lo que se regula se puede inspeccionar.
+  \end{itemize}
+\end{frame}
+
+% --- Edificios 
+\begin{frame}{Un edificio no se levanta porque se quiera}
+  \centering
+  \vspace{0.3cm}
+  \begin{tikzpicture}[node distance=0.4cm]
+    \node[paso] (a) {Proyecto y planos};
+    \node[paso, right=of a, resalta] (b) {Revisión contra el reglamento};
+    \node[paso, right=of b] (c) {Licencia de obra};
+    \node[paso, right=of c] (d) {Obra con inspección};
+    \node[paso, right=of d] (e) {Uso y mantenimiento};
+    \draw[flecha] (a)--(b); \draw[flecha] (b)--(c);
+    \draw[flecha] (c)--(d); \draw[flecha] (d)--(e);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  \begin{itemize}
+    \item<2-> El \textbf{reglamento de construcción} fija requisitos verificables: cimentación, materiales, rutas de evacuación.
+    \item<3-> Existe porque los fallos son costosos y la gente que habita \textit{no puede revisar} la estructura. Además reduce riesgos, donde hay vidas en juego.
+    \item<4-> Hay planos, memorias de cálculo y un perito responsable: \textbf{hay a quién pedir cuentas}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \includegraphics[width=0.95\textwidth]{assets/realidad-virtual-meet.jpg}
+\end{frame}
+% --- Floridi
+\begin{frame}{Habitamos otro entorno: la infosfera}
+  \centering
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item<1-> \textcite{floridi2014fourth}: la \textbf{infosfera} es el entorno informacional completo, con sus agentes, procesos e interacciones; ya no separa lo \textit{online} de lo \textit{offline}.
+    \item<2-> Nos volvemos \textbf{\textit{inforgs}} (organismos informacionales): agentes inmersos en ese entorno, que lo \textbf{comparten con agentes artificiales}.
+  \end{itemize}
+  \vspace{0.3cm}
+  \onslide<4->{
+  \centering \textcolor{acento}{Si el edificio tiene reglamento, ¿qué reglamento tiene el entorno informacional que habitamos (la realidad virtual)?}
+  }
+\end{frame}
+
+\begin{frame}
+  \includegraphics[width=0.95\textwidth]{assets/agentes_ia.jpg}
+\end{frame}
+\ifcorta\else
+\begin{frame}{La cuarta revolución: la inteligencia artificial}
+  \begin{itemize}
+      \item<1-> \textbf{Copérnico}: la Tierra, y con ella la humanidad, deja de ser el centro del cosmos. No somos el centro del universo.
+      \item<2-> \textbf{Darwin}: la especie humana no es única ni especial, sino parte de un proceso evolutivo. No somos el centro de la vida.
+      \item<3-> \textbf{Freud}: el inconsciente y los instintos influyen en nuestro comportamiento. No somos dueños de nuestra mente.
+      \item <4-> \textbf{Turing}: la humanidad comparte el entorno con agentes artificiales, que influyen en nuestro comportamiento y nos influyen a nosotros. No somos el centro de la inteligencia.
+  \end{itemize}
+\end{frame}
+\fi
+
+\begin{frame}{¿Cómo regulamos la inteligencia artificial?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Lo que hace posible regular}
+        \begin{itemize}
+          \item<1-> Un \textbf{expediente}: qué contiene y cómo se hizo.
+          \item<2-> Un \textbf{tercero} que puede revisarlo.
+          \item<3-> Un \textbf{responsable} identificable.
+          \item<4-> Vigilancia \textbf{posterior} al lanzamiento.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \onslide<5->{
+      \begin{alertblock}{Y con los LLMs...}
+        ¿Cuál es el ``expediente'' de un modelo?\\[0.3cm]
+        Si solo recibimos los \textbf{pesos}, recibimos el producto terminado, pero no los planos ni los ensayos.
+      \end{alertblock}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{La IA ya está entrando a ese esquema}
+  \begin{itemize}
+    \item<1-> \textbf{Reglamento (UE) 2024/1689} (AI Act): obligaciones según el nivel de riesgo del sistema. \parencite{EU2024_1689}
+    \ifcorta
+    \item<2-> Los modelos de propósito general tienen obligaciones propias, pero hay una \textbf{exención} para modelos con licencia libre y pesos públicos.
+    \item<3-> Entonces la pregunta se vuelve: \textbf{¿qué cuenta como ``abierto''?}
+    \else
+    \item<2-> Los modelos de propósito general tienen obligaciones propias: documentación técnica, resumen del contenido de entrenamiento, política de derechos de autor.
+    \item<3-> Pero hay una \textbf{exención} para modelos con licencia libre y pesos públicos. (no exige documentación técinica ni resumen de datos)
+    \item<4-> Entonces la pregunta se vuelve: \textbf{¿qué cuenta como ``abierto''?}
+    \fi
+  \end{itemize}
+  \vspace{0.3cm}
+  \onslide<\ifcorta4\else5\fi->{\centering \textcolor{acento}{\large La definición decide quién queda exento de rendir cuentas.}}
+\end{frame}
+
+%==================================================
+\section{El problema}
+%==================================================
+\begin{frame}{Muchos LLMs se dicen ``abiertos'', pero no lo son}
+  \begin{itemize}
+    \item<1-> En la práctica, casi todos los modelos locales son \textbf{de peso abierto} (\textit{open weight}).
+    \item<2-> Se puede \textbf{descargar y ejecutar}; no se conoce la receta ni los datos.
+    \item<3-> Eso dificulta rastrear el origen del modelo, sus datos (p.\,ej.\ ante denuncias de derechos de autor) y sus límites.
+    \item<4-> Consecuencias: responsabilidad difusa, sesgo no auditable, dependencia tecnológica, concentración de poder.
+  \end{itemize}
+\end{frame}
+
+\ifcorta\else
+\begin{frame}{\textit{Open-washing}}
+  \begin{block}{Hallazgo}
+    \textcite{sapkota2025comprehensive} analizan más de cien modelos recientes: muchos de los anunciados como de código abierto \textbf{no reportan sus datos ni su código de entrenamiento}. La literatura lo llama \textit{open-washing}.
+  \end{block}
+  \vspace{0.3cm}
+  \onslide<2->{
+  \begin{block}{Contraejemplos: la apertura completa es posible}
+    OLMo \parencite{groeneveld-etal-2024-olmo} y Pythia \parencite{biderman2023pythia} publican \textbf{datos, código de entrenamiento y puntos de control intermedios}.
+  \end{block}
+  }
+\end{frame}
+\fi
+
+\begin{frame}{Tesis}
+  \vspace{0.5cm}
+  \begin{center}
+    \Large
+    Abrir los pesos es \textbf{distribuir}.\\[0.4cm]
+    \onslide<2->{Abrir el proceso es \textbf{redistribuir poder}.}
+  \end{center}
+  \vspace{0.6cm}
+  \onslide<3->{
+  \normalsize
+  Democratizar una tecnología es acceder a los \textbf{medios de producción}, no solo usar el producto. Aquí, los medios de producción son los modelos; necesitamos \textit{propiedad de los medios de producción cognitiva}.
+  }
+\end{frame}
+
+\begin{frame}{Cuatro capacidades como criterio de apertura}
+  \centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+     & \textbf{Peso abierto} & \textbf{Apertura completa} \\
+    \midrule
+    \textbf{Usar}      & \textcolor{ok}{\Large$\checkmark$} & \textcolor{ok}{\Large$\checkmark$} \\
+    \textbf{Estudiar}  & \textcolor{gris}{parcial} & \textcolor{ok}{\Large$\checkmark$} \\
+    \textbf{Modificar} & \textcolor{gris}{parcial} & \textcolor{ok}{\Large$\checkmark$} \\
+    \textbf{Auditar}   & \textcolor{gris}{parcial} & \textcolor{ok}{\Large$\checkmark$} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.5cm}
+
+  \onslide<2->{
+  \small Con los pesos puedo ejecutar el modelo, pero no \textbf{reconstruir} cómo se hizo ni \textbf{producir otro}.
+  }
+\end{frame}
+
+%==================================================
+\section{La regulación}
+%==================================================
+\ifcorta
+\begin{frame}{El AI Act y la apertura}
+  \begin{itemize}
+    \item<1-> Exime de la \textbf{documentación técnica} y de la \textbf{información para quienes integran el modelo} (art.\ 53(1)(a)--(b)) si hay \textbf{licencia libre} y \textbf{pesos, arquitectura e información de uso públicos}. \parencite{EU2024_1689}
+    \item<2-> No aplica si el modelo presenta \textbf{riesgo sistémico}, que depende de sus \textbf{capacidades}.
+    \item<3-> El considerando 104 admite que liberar el modelo \textbf{no implica necesariamente revelar sus datos}.
+    \item<4-> Por eso se mantienen la \textbf{política de derechos de autor} y el \textbf{resumen del contenido de entrenamiento} (art.\ 53(1)(c)--(d)).
+  \end{itemize}
+\end{frame}
+\else
+\begin{frame}{El AI Act define la apertura por los artefactos}
+  \begin{itemize}
+    \item<1-> Exime de la \textbf{documentación técnica} para las autoridades y de la \textbf{información para quienes integran el modelo} (art.\ 53(1)(a)--(b)), si el modelo de propósito general tiene \textbf{licencia libre} y \textbf{pesos, arquitectura e información de uso públicos}. \parencite{EU2024_1689}
+    \item<2-> La licencia debe permitir acceso, uso, modificación y distribución, y no cubre componentes \textbf{monetizados} (considerandos 102 y 103).
+    \item<3-> No aplica si el modelo presenta \textbf{riesgo sistémico}, que depende de sus \textbf{capacidades}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \begin{itemize}
+    \item<1-> El considerando 104 admite que liberar el modelo \textbf{no implica necesariamente revelar sus datos}.
+    \item<2-> Por eso se mantienen la \textbf{política de derechos de autor} y el \textbf{resumen del contenido de entrenamiento} (art.\ 53(1)(c)--(d)).
+    \item <3-> La obligación aplicaría a cualquier proveedor que comercialice el modelo en la UE, aunque haya entrenado fuera.
+    \end{itemize}
+\end{frame}
+\fi
+
+\begin{frame}{Lectura crítica}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Lo que el texto mide}
+        Qué \textbf{artefactos} se publican: pesos, arquitectura, uso.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Lo que importa}
+        Qué \textbf{capacidades} habilita: usar, estudiar, modificar, auditar.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4cm}
+  \onslide<2->{
+  La regulación \textbf{reconoce la brecha}: precisamente por eso conserva las obligaciones sobre los datos.
+  }
+\end{frame}
+
+\ifcorta\else
+\begin{frame}{Qué dice la literatura}
+  \begin{itemize}
+    \item<1-> \textcite{qiu2026modeling} modelan cómo el \textbf{umbral de apertura} que fija el regulador altera las decisiones de publicación de los desarrolladores.
+    \item<2-> \textcite{manchanda2026open}, desde el \textbf{enfoque de capacidades}: el desarrollo abierto amplía transparencia, reproducibilidad, participación comunitaria y auditabilidad.
+    \item<3-> \textcite{nasi2026ai}: una IA es \textbf{democrática} cuando redistribuye poder, tanto en su elaboración como en su acción.
+  \end{itemize}
+  \vspace{0.4cm}
+  \onslide<4->{
+  \centering \textcolor{acento}{El peso abierto interviene en el \textit{uso} del modelo; deja intacta su \textit{elaboración}.}
+  }
+\end{frame}
+\fi
+
+\pausa{La regulación}{¿Debería la ley exigir apertura de datos, o basta con resúmenes y políticas de derechos de autor?}
+
+%==================================================
+\section{Cuatro ejes}
+%==================================================
+\begin{frame}{Cuatro ejes de discusión}
+  \centering
+  \begin{tikzpicture}
+    \node[paso, text width=3.6cm, resalta] (i) at (-5.2,0) {\textbf{1. Infraestructura}\\ Marx};
+    \node[paso, text width=3.6cm] (c) at (-1.7,0) {\textbf{2. Control}\\ Foucault};
+    \node[paso, text width=3.6cm, resalta] (k) at (1.8,0) {\textbf{3. Conocimiento}\\ Habermas};
+    \node[paso, text width=3.6cm] (r) at (5.3,0) {\textbf{4. Relaciones}\\ Serapio};
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+  \small
+  Este trabajo se sitúa sobre todo en \textcolor{acento}{infraestructura} y \textcolor{acento}{conocimiento}; \\
+  control y relaciones aparecen como evidencia de lo que está en juego.
+\end{frame}
+
+% --- Infraestructura
+\subsection{Infraestructura}
+\begin{frame}{1. Infraestructura: los medios de producción cognitivos}
+  \small
+  \begin{tabular}{@{}p{2.6cm}p{4.9cm}p{4.9cm}@{}}
+    \toprule
+    \textbf{Concepto} & \textbf{En los LLMs} & \textbf{Pregunta} \\
+    \midrule
+    Medios de producción & Datos, GPUs, código, modelos, nube & ¿Quién posee los recursos para entrenar y desplegar? \\[0.2cm]
+    Plusvalía / extracción & Datos personales, trabajo de anotación, atención & ¿Qué valor se extrae de las interacciones? \\[0.2cm]
+    Propiedad privada & Pesos con licencias restrictivas, datos cerrados, APIs & ¿La ``apertura'' es real o mercadotecnia? \\[0.2cm]
+    Alienación & Depender de sistemas opacos para pensar, escribir, decidir & ¿El usuario entiende y controla su herramienta? \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\ifcorta\else
+\begin{frame}{Dependencia tecnológica desde América Latina}
+  \begin{itemize}
+    \item<1-> \textcite{reyes2025pattern}: la dependencia tecnológica es un rasgo \textbf{estructural} del capitalismo latinoamericano: participación marginal en la producción de tecnología de punta y transferencias de valor hacia fuera.
+    \item<2-> Un modelo de peso abierto encaja en el patrón: la región lo \textbf{consume y lo ajusta}, pero no adquiere la capacidad de \textbf{producirlo}.
+    \item<3-> Es el \textit{reglamento de construcción} sin planos: puedo habitar el edificio, no reconstruirlo.
+  \end{itemize}
+\end{frame}
+\fi
+
+% --- Control
+\subsection{Control}
+\begin{frame}{2. Control: poder que se ejerce, no que se posee}
+  \begin{itemize}
+    \item<1-> \textcite{nasi2026ai} retoma a Foucault: el poder como \textbf{relación} presente en la vida cotidiana.
+    \item<2-> \textcite{jager2026post}: poder como capacidad de \textbf{modular la atención} mediante guiones compartidos.
+    \item<3-> \textcite{holmov2026usermodelextractionbelief}: los LLMs \textbf{infieren atributos de sus usuarios} y condicionan su conducta (incluidas las negativas a responder); ese estado interno puede \textbf{leerse y modificarse}.
+  \end{itemize}
+\end{frame}
+
+\ifcorta\else
+\begin{frame}{Un matiz a la tesis}
+  \begin{block}{Con los pesos ya se puede auditar \textit{algo}}
+    Leer y modificar el estado interno del modelo requiere acceso a los pesos.
+  \end{block}
+  \vspace{0.3cm}
+  \onslide<2->{
+  \begin{alertblock}{Lo que los pesos no dan}
+    La \textbf{procedencia de los datos} y la posibilidad de \textbf{rehacer el modelo}.
+  \end{alertblock}
+  }
+\end{frame}
+\fi
+
+\ifcorta\else
+\pausa{Infraestructura y control}{¿Es la apertura una condición suficiente de descentralización? ¿Qué pasa con el cómputo?}
+\fi
+
+% --- Conocimiento
+\subsection{Conocimiento}
+\begin{frame}{3. Conocimiento: esfera pública y deliberación}
+  \begin{itemize}
+    \item<1-> \textcite{habermas2022neuer}: la democracia vive en el \textbf{debate público}.
+    \item<2-> \textcite{manchanda2026open} tratan a los LLMs como \textbf{infraestructura} que media el acceso al conocimiento.
+    \item<3-> \textcite{machado2025toward} asocian los modelos abiertos con \textbf{escrutinio independiente} y mitigación de sesgos.
+    \item<4-> \textbf{Si la deliberación pasa por estos sistemas, no puede deliberarse sobre lo que no puede inspeccionarse.}
+  \end{itemize}
+\end{frame}
+
+\ifcorta\else
+\begin{frame}{Bots y calidad del debate}
+  \begin{itemize}
+    \item<1-> La esfera pública es el espacio donde la ciudadanía delibera sobre asuntos comunes.
+    \item<2-> Los bots y su interacción con usuarios pueden degradar esa deliberación: información falsa o sesgada, polarización, discurso de odio.
+    \item<3-> Con un modelo cerrado, no hay forma de verificar \textbf{quién ajusta el sistema ni para qué}.
+  \end{itemize}
+\end{frame}
+\fi
+
+% --- Relaciones
+\subsection{Relaciones}
+\begin{frame}{4. Relaciones: personalidad y vínculos parasociales}
+  \begin{itemize}
+    \item<1-> \textcite{serapio2023personality}: la personalidad que exhibe un LLM puede \textbf{medirse y moldearse}.
+    \item<2-> \textcite{maeda2024human}: el diseño antropomórfico induce \textbf{confianza} y \textbf{vínculos parasociales}.
+    \item<3-> Quien controla el modelo controla también el \textbf{tono del vínculo}; los usuarios de un sistema cerrado no pueden verificar con qué fines se ajusta.
+  \end{itemize}
+\end{frame}
+
+\ifcorta\else
+\pausa{Conocimiento y relaciones}{¿Qué cambia para la esfera pública si el modelo que media la conversación es inspeccionable?}
+\fi
+
+%==================================================
+\section{Objeciones y cierre}
+%==================================================
+\begin{frame}{Cuatro objeciones}
+  \begin{enumerate}
+    \item<1-> \textbf{Abrir datos y procesos aumenta el riesgo de uso indebido.}
+    \item<2-> \textbf{Los modelos totalmente abiertos aún rinden menos} \parencite{manchanda2026open}.
+    \item<3-> \textbf{Abrir los datos no descentraliza si el cómputo sigue concentrado.}\\
+      \textcolor{acento}{Concedo en parte: la apertura completa es condición \textit{necesaria}, no suficiente.}
+    \item<4-> \textbf{Mantener proyectos abiertos es una carga considerable.}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+  \begin{itemize}
+    \item<1-> \textbf{Peso abierto $\neq$ apertura.} Distribuye el producto, no el poder de hacerlo.
+    \item<2-> La apertura se mide por \textbf{capacidades}: usar, estudiar, modificar y auditar.
+    \item<3-> La regulación (AI Act) define apertura por artefactos y \textbf{reconoce el hueco} al exigir resúmenes de datos.
+    \item<4-> La disputa por ``abierto'' es \textbf{política antes que técnica}: quién controla los medios de producción cognitivos.
+    \ifcorta\else
+    \item<5-> Como en medicamentos y edificios: \textbf{regular exige poder inspeccionar}.
+    \fi
+  \end{itemize}
+\end{frame}
+
+\pausa{Discusión final}{¿Qué criterio de apertura debería adoptar una comunidad, una universidad o un Estado?}
+
+\begin{frame}[plain]
+  \vspace{1cm}
+  \centering
+  \Huge \textbf{¡Gracias!}
+
+  \vspace{0.5cm}
+  \normalsize
+  \href{mailto:laudima@ciencias.unam.mx}{laudima@ciencias.unam.mx}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Bibliografía}
+  \tiny
+  \printbibliography[heading=none]
+\end{frame}
+
+\end{document}
