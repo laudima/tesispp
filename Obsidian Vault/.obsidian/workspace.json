@@ -31,7 +31,7 @@
               "type": "markdown",
               "state": {
                 "file": "Reuniones Teams.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false
               },
               "pinned": true,
@@ -40,41 +40,13 @@
             }
           },
           {
-            "id": "be8767b798c8288d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Ajustes que faltan.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Ajustes que faltan"
-            }
-          },
-          {
-            "id": "7b705e0ca45a07bd",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Posgrado.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Posgrado"
-            }
-          },
-          {
-            "id": "45e1ae9c77454428",
+            "id": "019e63f07e89ca0d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Radiografía.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
@@ -82,49 +54,90 @@
             }
           },
           {
-            "id": "7930f5fb7843c760",
+            "id": "76853fc928fd76f7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sin título.md",
+                "file": "Sección agentes.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Sin título"
+              "title": "Sección agentes"
             }
           },
           {
-            "id": "be578b1038554045",
+            "id": "654282d523278912",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Changes Journal.md",
+                "file": "Cambios con Levi.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Changes Journal"
+              "title": "Cambios con Levi"
             }
           },
           {
-            "id": "f7d29689dd1c764e",
+            "id": "5a5f2a2febe01dff",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Pendientes.md",
+                "file": "Ayudantía.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Pendientes"
+              "title": "Ayudantía"
+            }
+          },
+          {
+            "id": "31dc62edcaa1abe3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Categorias.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Categorias"
+            }
+          },
+          {
+            "id": "b5474be958be973d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Presentación-Capacitación-IA.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Presentación-Capacitación-IA"
+            }
+          },
+          {
+            "id": "617e54f987dea8b0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Fixes para las recomendacioens.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Fixes para las recomendacioens"
             }
           }
-        ],
-        "currentTab": 7
+        ]
       }
     ],
     "direction": "vertical"
@@ -291,44 +304,44 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "f5f0372a6300469b",
+  "active": "f369e3f4dc5a13c6",
   "lastOpenFiles": [
+    "Fixes para las recomendacioens.md",
+    "Presentación-Capacitación-IA.md",
+    "AI Engineer.md",
+    "imagenes/Pasted image 20261208132143.png",
+    "imagenes/Pasted image 20261205123815.png",
+    "imagenes/Pasted image 20261127130346.png",
+    "imagenes/Pasted image 20261123180018.png",
+    "imagenes/Pasted image 20261123160945.png",
+    "Pendientes.md",
+    "Reuniones Teams.md",
+    "imagenes/Pasted image 20261209175856.png",
+    "Categorias.md",
+    "Ayudantía.md",
+    "Cambios con Levi.md",
+    "Sección agentes.md",
+    "FODA - arreglos.md",
+    "Causal Graph.md",
+    "Radiografía.md",
+    "Margen.md",
+    "planes/README.md",
+    "planes",
+    "Posgrado.md",
+    "Elektra.md",
     "Proyectos.md",
     "Philcomp/Guiones Videos.md",
     "Lo que falta.md",
-    "Pendientes.md",
-    "AI Engineer.md",
-    "Posgrado.md",
     "Chambas/Python data structures.md",
     "Elektra/Radiografía.md",
-    "Reuniones Teams.md",
     "Elektra/Sesión con diego Ajustes.md",
     "Elektra/Sistema de recomendación Mike.md",
-    "Sin título.md",
     "Elektra/Vistas.md",
     "Philcomp/Solar Punk.md",
-    "Philcomp/Post Control Scripts-Societies.md",
-    "RAI/Plataforma grupo neoma..md",
-    "Elektra/Margen.md",
-    "Philcomp.md",
-    "Miriam.md",
-    "Elektra/Lo que cambio.md",
-    "Diario/Gotas de agua.md",
-    "Elektra/Correcciones viernes.md",
-    "Elektra/Ajustes que faltan.md",
-    "Changes Journal.md",
     "imagenes/Pasted image 20261109100547.png",
     "imagenes/Pasted image 20261110150606.png",
     "imagenes/Pasted image 20261110150456.png",
     "imagenes/Pasted image 20261110150338.png",
-    "imagenes/Pasted image 20261110150243.png",
-    "imagenes/Pasted image 20261106135445.png",
-    "imagenes/Pasted image 20261106135240.png",
-    "imagenes/Pasted image 20260820121720.png",
-    "Philcomp/La imposibilidad de comprimir la realidad - una crítica computacional a la promesa tecnocientífica.md",
-    "Elektra/Cambios.md",
-    "imagenes/Pasted image 20261106134751.png",
-    "imagenes/Pasted image 20261106134410.png",
     "Sin título.base",
     "Diario",
     "RAI",
@@ -337,7 +350,6 @@
     "Chambas",
     "Elektra/ciclo_de_vida.pptx",
     "Elektra/ciclo_de_vida_v2.pptx",
-    "Elektra/radiografia_inventario.pptx",
-    "ciclo_de_vida.pptx"
+    "Elektra/radiografia_inventario.pptx"
   ]
 }

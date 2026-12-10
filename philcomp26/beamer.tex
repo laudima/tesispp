@@ -1,0 +1,186 @@
+%--------------------------------------
+% PHILCOMP 2026 LaTeX Beamer template
+% Based on CleanEasy by Jose Paulo Marchezi
+% https://github.com/zemarchezi/CleanEasy_BeamerTheme
+% This template is distributed under the CC BY-NC 4.0 License:
+% https://creativecommons.org/licenses/by-nc/4.0/
+%
+% ICPHILCOMP, Philosophy of Computing and Filosofía de la Computación
+% logos and trademarks are property of the Philosophy of Computing Research Group.
+% Todos los derechos reservados, Mexico 2023-2026.
+%--------------------------------------
+
+% This is the tex source file where you should put your presentation content
+% To modify the title, list of authors, institutions, etc. please refer to the
+% "configs/title_page.tex"
+
+% PACKAGES
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\makeatletter
+\def\input@path{{theme/}}
+\makeatother
+\usetheme{ICPHILCOMP25}
+\usepackage{fix-cm}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{mathtools}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes, arrows, calc, decorations.pathreplacing, arrows.meta, backgrounds, patterns, overlay-beamer-styles}
+\usepackage{etoolbox}
+\usepackage{animate}
+
+%  LAYOUT CONFIGURATION
+\input{configs/configs}
+\input{configs/title_page}
+
+% CONTENT
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\section{Conociendo al ``Homo Faber''}
+
+\begin{frame}
+  \begin{center}
+    \vspace{1cm}
+  \textbf{\textit{Homo faber}}
+
+  (El humano hacedor)
+
+  \vspace{0.5cm}
+  
+  \textbf{\textit{Quisque faber suae fortuna}}
+
+  (Cada quien es el artífice de su propia suerte)
+  \end{center}
+\end{frame}
+
+\section{-ismo}
+
+\begin{frame}
+      \vspace{0.5cm}
+  \begin{itemize}
+    \item<1-> \textbf{Pan-computacionalismo:} \\ 
+    ``Todo es c\'omputo''
+    \item<2-> \textbf{Sobre-computacionalismo:} \\
+    ``La excesiva \textit{domesticaci\'on} computacional \\ 
+    de entidades \textit{ignorantes}'' 
+    \item<3-> \textbf{Computacionalismo Eco-Cognitivo:} \\
+    \onslide<4->{
+    No es tan sencillo :(
+    }
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Computacionalismo Eco-Cognitivo}
+
+   \onslide<1->{
+  \begin{block}{Extended Cognition}
+    La idea de que la mente puede extenderse m\'as all\'a de los 
+    l\'imites de la piel para abarcar aspectos del mundo exterior. \cite{rapaport}
+  \end{block}
+  }
+\vspace{0.3cm}
+     \onslide<2->{
+      \begin{block}{Embodied and Distributed Cognition}
+    La postura de que los procesos cognitivos no se limitan al cerebro,
+    sino que se distribuyen por todo el cuerpo e interact\'uan estrechamente 
+    con el medio ambiente. \cite{gordana}
+  \end{block}
+    }
+
+\end{frame}
+
+\begin{frame}{Computacionalismo Eco-Cognitivo}
+  \vspace{0.4cm}
+\begin{itemize}
+  \item<1-> El marco de Magnani difiere de los enfoques centrados en la biolog\'ia, 
+  como la concepci\'on de la vida como cognici\'on de Maturana y Varela. 
+  \vspace{0.2cm}
+  \item<2-> Domesticar ``entidades ignorantes'' consiste en transformar materiales, 
+  s\'imbolos y artefactos en formas estructuradas e inteligibles 
+  que puedan ser manipuladas y comprendidas por la cognición humana. 
+   \vspace{0.2cm}
+  
+   \hfill \cite{gordana2}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Computacionalismo Eco-Cognitivo}
+     \begin{block}{Sobrecomputacionalismo}
+    Disminución de entidades ignorantes desde el punto de vista computacional.
+    Los edificios, las calles, los muebles, la ropa, etc., 
+    se han convertido en portadores no solo de simples cualidades 
+    tradicionales y evidentes, sino también, de información más compleja, 
+    de carácter proposicional y basada en modelos, vinculada en ocasiones a 
+    fines políticos, ideológicos y económicos innecesarios y opresivos. 
+    \cite{magnani}
+     \end{block}
+\end{frame}
+
+\begin{frame}{Sobrecomputacionalismo}
+  \begin{columns}
+    \onslide<1->{
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{cepillo.jpg}
+        \caption*{Dyson CameraJet: el cepillo de dientes con cámara e inteligencia artificial.}
+      \end{figure}
+    \end{column}
+    }
+    \onslide<2->{
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{figure}          
+      \includegraphics[width=\textwidth]{facebook.jpg}
+      \caption*{Escándalo de datos de Facebook-Cambridge Analytica.}
+      \end{figure}
+    \end{column}
+    }
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Conclusión}
+\begin{itemize}
+  \item<1->  Una cosa es modelar fenómenos, sistemas y datos desde un punto de vista computacional,
+y otra muy distinta es adoptar la idea de que la propia objetividad
+tiene una naturaleza computacional, con esta última convicción conduciendo al  pancomputacionalismo,
+cuyos defensores concluyen que no habría ningún peligro en ampliar 
+los modelos computacionales en la medida en que lo justifiquen 
+los comportamientos de los sistemas que estudiamos.
+\cite{magnani}
+\vspace{0.2cm}
+  \item<2-> Es importante una definición clara
+del concepto de computación que evite el pancomputacionalismo. \cite{gordana}
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}[plain]
+  \vspace{1cm}
+  \centering
+  \Huge \textbf{!`Gracias!}
+  
+  \vspace{0.5cm}
+  \normalsize
+  \href{mailto:maxonomar@ciencias.unam.mx}{maxonomar@ciencias.unam.mx}
+\end{frame}
+
+
+
+\begin{frame}{Bibliografía}
+   \bibliography{reference.bib}
+   \bibliographystyle{apalike}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,290 @@
+%--------------------------------------
+% CADIS 2026 presentation
+% Diagnosing Causal Reasoning Failures in LLMs
+%--------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\makeatletter
+\def\input@path{{theme/}}
+\makeatother
+\usetheme{ICPHILCOMP25}
+\usepackage{fix-cm}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc, decorations.pathreplacing}
+\usepackage{etoolbox}
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{american}{american-apa}
+\addbibresource{../references.bib}
+
+% variant colours (as in the paper), lightened for the black background
+\definecolor{cComm}{HTML}{2B5C8A}
+\definecolor{cAnti}{HTML}{3F7F4F}
+\definecolor{cNons}{HTML}{A23B3B}
+\definecolor{lComm}{HTML}{7DB3E8}
+\definecolor{lAnti}{HTML}{7FCB92}
+\definecolor{lNons}{HTML}{E58A8A}
+
+% white panel so light-background figures stay legible on black slides
+\newcommand{\onwhite}[1]{\colorbox{white}{\color{black}#1}}
+
+\input{configs/title_page}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+%==================================================
+\section{Motivation}
+\begin{frame}{Observational data does not fix a causal structure}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item<1-> The same distribution, different edge orientations.\parencite{verma1990equivalence,spirtes2000causation}
+        \item <2-> Ways to obtain the right orientation:
+        \begin{itemize}
+          \item<3-> Interventions: $P(y \mid do(x))$.
+          \item<4-> Temporal order: the direction of time.
+          \item<5-> Distributional assumptions: e.g., LiNGAM, FASK.
+          \item<6-> \textbf{Background knowledge}: e.g., ``smoking causes cancer''.
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \begin{tikzpicture}[>={Stealth[length=2mm]}, node distance=1.1cm,
+        v/.style={draw=black, circle, inner sep=2pt, minimum size=7mm, text=black}]
+        \node<1->[v] (a) {$A$};
+        \node<1->[v, right=of a] (b) {$B$};
+        \draw<2->[->, thick] (a) -- (b);
+        \node<4->[v, below=1.1cm of a] (c) {$A$};
+        \node<5->[v, right=of c] (d) {$B$};
+        \draw<6->[<-, thick] (c) -- (d);
+        \node<3->[right=0.3cm of b, font=\scriptsize] {$P(A,B)$};
+        \node<6->[right=0.3cm of d, font=\scriptsize] {$P(A,B)$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\Large Can we use LLMs to provide background knowledge for causal discovery?}
+  \medskip
+\end{frame}
+
+\begin{frame}{LLMs are being used as the source of background knowledge}
+  \begin{itemize}
+    \item Queried for pairwise orientations, edge priors or whole graphs, from \textbf{variable names} and metadata.\parencite{long2023can,kiciman2023causal,zhang2023understanding,verma2025causal}
+    \item Kıcıman et al.: 97\% accuracy on pairwise discovery from names alone, with unpredictable failures.
+    \item Others: success reflects causal facts \emph{recited from training text} (``causal parrots''), not inference.\parencite{willig2022can,Zecevic2023CausalPL}
+  \end{itemize}
+  \bigskip
+  \begin{center}
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{3pt}
+    \textbf{Does the model's causal judgment track the causal structure, or the probability of the words that describe the variables?}\vspace{3pt}}}
+  \end{center}
+\end{frame}
+
+%==================================================
+\section{Theory}
+
+\begin{frame}{Pearl's ladder of causation}
+  \begin{itemize}
+    \item \textbf{L1 Association (seeing)}: $P(y \mid x)$.
+    \item \textbf{L2 Intervention (doing)}: $P(y \mid do(x))$.
+    \item \textbf{L3 Counterfactual (imagining)}: $P(y_x \mid x', y')$.
+  \end{itemize}
+  \medskip
+  Pearl: systems fitted to observations stay on the first rung.\parencite{pearl2018theoretical}
+
+  \medskip
+  But an LLM is trained on \emph{text}, not on observations of the variables, and text can describe interventions. Association alone does not settle L2 and L3.
+\end{frame}
+
+\begin{frame}{Reactive vs.\ anticipatory systems (Rosen)}
+  \centering
+  \onwhite{\resizebox{!}{0.52\textheight}{\input{../fig_rosen}}}
+
+  \medskip
+  \begin{flushleft}\small
+  Astorga \& Letelier: an LLM holds ``statistical compressions of training data'', built from \emph{other observers' Umwelten}. It is a \textbf{reactive} system, with no encoding or decoding to $N$.\parencite{astorga2026anticipation}
+  \end{flushleft}
+\end{frame}
+
+\begin{frame}{Hypotheses}
+  If the model uses the structure in the prompt, the variable names should not matter. If it compresses text statistics, they should.
+  \medskip
+  \begin{itemize}
+    \item[\textbf{H1}] Nonsensical $\approx$ commonsensical accuracy; anti-commonsensical lower than both.
+    \item[\textbf{H1b}] Commonsensical better than anti-commonsensical and nonsensical.
+    \item[\textbf{H2}] L2 and L3 accuracy lower than L1.
+  \end{itemize}
+  \medskip
+  \small Low accuracy everywhere would not support the account: it is equally consistent with a model that cannot do the computation.
+\end{frame}
+
+%==================================================
+\section{Experiment}
+
+\begin{frame}{Design: same formal problem, different words}
+  \centering
+  \onwhite{\resizebox{!}{0.72\textheight}{\input{../fig_design}}}
+  \par\smallskip
+  {\scriptsize CLadder \parencite{jin2023cladder}: the graph and probabilities are in the prompt.}
+\end{frame}
+
+\begin{frame}{Method}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \textbf{Data} CLadder v1: 1,000 matched commonsensical/anti-commonsensical pairs + 1,000 nonsensical items.
+
+      \medskip
+      \textbf{Models} SmolLM2-1.7B, Qwen2.5-1.5B, Phi-3.5-mini (3.8B), Qwen2.5-7B.
+
+      \medskip
+      \textbf{Readout} no text parsing:
+      \[
+      P(\text{Yes}) = \frac{\sum_{t \in \mathcal{Y}} e^{\ell_t}}{\sum_{t \in \mathcal{Y}} e^{\ell_t} + \sum_{t \in \mathcal{N}} e^{\ell_t}}
+      \]
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Three runs}
+      \begin{itemize}
+        \item \textbf{Direct}: graph, numbers, question; ``Answer with Yes or No only.''
+        \item \textbf{CausalCoT} (exploratory): six-step reasoning, then answer; 150 pairs + 150 nonsensical.
+        \item \textbf{Question-only}: the question with no graph or numbers. Measures the \emph{prior} carried by the names.
+      \end{itemize}
+      \medskip
+      \small Paired t-test (comm.\ vs.\ anti-C.), two-proportion z-test (comm.\ vs.\ nonsensical), 95\% CIs.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%==================================================
+\section{Results}
+
+\begin{frame}{Direct run: near chance, and the names make no difference}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \onwhite{\includegraphics[width=\linewidth]{../figures/accuracy_by_variant.pdf}}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \small
+      \begin{itemize}
+        \item Accuracy 0.50--0.60 for every model and type.
+        \item Comm.\ $-$ anti-C.: $-0.025$ to $+0.014$, all $p \ge 0.10$. \textbf{H1, H1b not supported.}
+        \item L2/L3 are \emph{more} accurate than L1 (up to $+0.114$). \textbf{H2 not supported.}
+        \item Strong answer bias: SmolLM2 says ``No'' to 99.9\%; Phi-3.5 and Qwen2.5-7B say ``No'' to every collider-bias item.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{CausalCoT: step-by-step reasoning barely helps}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \onwhite{\includegraphics[width=\linewidth]{../figures/accuracy_direct_vs_cot.pdf}}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \small
+      \begin{itemize}
+        \item Change in accuracy: $-0.007$ to $+0.047$ for three models, within sampling variation.
+        \item Only Qwen2.5-7B improves: $0.57 \to 0.64$.
+        \item Traces invent data: 81\% (Qwen2.5-1.5B) and 74\% (SmolLM2) state probabilities on deterministic questions that give none.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Question-only: the names do carry a prior}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+  \toprule
+  Model & $\bar P(\text{Yes})$ alone & Prior gap [95\% CI] & Gap in context [95\% CI] & $p$ \\
+  \midrule
+  \csname @@input\endcsname ../tables/prior_rows.tex
+  \bottomrule
+  \end{tabular}
+
+  \bigskip
+  \begin{itemize}
+    \item Alone, the anti-C.\ question gets $0.09$--$0.23$ less $P(\text{Yes})$; lower in 73--78\% of pairs ($p<0.001$).
+    \item With graph and numbers the gap shrinks by \textbf{83--96\%}: the context overrides the prior.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{But the context is not used as structure}
+  \begin{itemize}
+    \item The prior vanishes, yet accuracy stays near chance.
+    \item For the two smallest models, the in-context answer still follows the question-only prior rather than the correct answer.
+    \item Answers respond to the \emph{form of the input}, not to the structure it states, as expected of a reactive system.
+  \end{itemize}
+  \bigskip
+  \centering
+  \fbox{\parbox{0.75\textwidth}{\centering\vspace{3pt}
+  Predicted: words override structure.\\
+  Found: context removes the word prior, but \textbf{structure is not retrieved either}.\vspace{3pt}}}
+\end{frame}
+
+%==================================================
+\section{Discussion}
+
+\begin{frame}{Implications for LLM-assisted causal discovery}
+  \begin{itemize}
+    \item Asked about a relation between named variables and nothing else (pairwise edge queries), a model answers by the \textbf{probability of the words}.
+    \item Given explicit structure and data, it loses the prior but \textbf{does not infer causally}; the answer is never grounded in the system's structure.
+    \item Causal relations used in discovery should be grounded in \textbf{experiments, simulations or explicit distributional assumptions} (LiNGAM, FASK).
+    \item We suggest not relying on LLMs as a source of causal structure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item Four small, non-reasoning open-weight models; larger or reasoning models could differ (only Qwen2.5-7B gained from reasoning).
+    \item One prompt wording per condition.
+    \item CLadder gives the structure; it tests inference from a given graph, not discovery from data.
+    \item CausalCoT is exploratory: 150 items per type, differences within $\pm 0.11$ indistinguishable from noise; 3--8\% of traces truncated.
+    \item Thresholding $P(\text{Yes})$ at 0.5 mixes answer bias into accuracy.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions}
+  \begin{enumerate}
+    \item Variable names carry a strong prior when a question is asked alone ($+0.09$ to $+0.23$).
+    \item The given context removes most of it (83--96\%), contrary to our prediction.
+    \item The context is still not used as structure: accuracy stays near chance, and reasoning helps only the largest model.
+    \item LLM answers should not be treated as causal background knowledge without interventional evidence.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    {\Large\bfseries Thank you}\par
+    \vspace{1em}
+    \rule{0.5\paperwidth}{1.2pt}\par
+    \vspace{1em}
+    Questions?\par
+    \vspace{1em}
+    {\small \{laudima,astorga\}@ciencias.unam.mx}
+  \end{center}
+  \vfill
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+  \tiny
+  \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

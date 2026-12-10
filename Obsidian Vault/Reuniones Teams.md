@@ -1,6 +1,8 @@
 * Reunión Lau, John - [https://teams.microsoft.com/meet/263743663035090?p=6IH9TNK6zFkRWIpFeX](https://teams.microsoft.com/meet/263743663035090?p=6IH9TNK6zFkRWIpFeX)
 * Reunión Pablo, Beatriz, Noe, Alfredo, John - [https://teams.microsoft.com/meet/21300558150280?p=RvGfPwJ9TL3WzaRPUa](https://teams.microsoft.com/meet/21300558150280?p=RvGfPwJ9TL3WzaRPUa) 
 
+https://radiografia-inventario.opentechnology.workers.dev/#inicio
+
 
 
 Geomapas: 
