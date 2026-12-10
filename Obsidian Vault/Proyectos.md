@@ -10,6 +10,8 @@ El seminario de filsofia de la computación normalmente lleva un seminario cada 
     Desarrollo de una palicación de buinesnes intelligence con IA. 
     Subir la base de datos de radiografía ducbd e integrarla dentro del contexto que tiene el modelo de LLM que esta en la página. 
 
+- Idea: [[Software Factory]] agéntica para trackear todos los issues.
+
 
 ## Academia
 
